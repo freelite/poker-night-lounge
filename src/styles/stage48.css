@@ -1,0 +1,126 @@
+/* ============================================================
+   STAGE 48 — FOUR POCKET GROUPS SNAP TOGETHER
+   1. the four side bet towers stand on the exact screen axis of
+      their own fan: --bet-x is the fan centre itself (29 % / 71 %),
+      so the left and the right group are one mirrored pair and the
+      old +19 px slide toward the middle of the cloth is gone;
+   2. the tower is anchored by the edge that faces the cards, never
+      by its centre, so the air gap stays identical whatever the
+      height of the stack is (one chip or nine);
+   3. the gap is measured in screen pixels: --stage48-gap is written
+      from the live scene scale (3.5 / scale), so the tower sits
+      3.5 px from the card edge at every window size;
+   4. the fan is not vertically even: the card is canted 10 deg and then
+      pushed 14 px along its own rotated axis, so both cards of a pocket
+      drop 14 * sin 10 = 2.431 px below the fan centre. That is why the
+      two upper towers measure their gap from 48.223 px under the centre
+      and the two lower towers from 43.361 px above it — the old single
+      45.794 px half-height left a 2.4 px air leak on every seat;
+   5. the chip SVG keeps 8 / 56 of its own height as an empty top pad
+      (6.286 px at 44 px wide) and 2 / 56 as an empty bottom pad
+      (1.571 px), so each tower is nudged by exactly that pad and the
+      visible chip really sits 4 px from the card edge;
+   6. the amount plate rides on the far side of its tower (above the
+      stack for the two lower seats, below it for the two upper
+      seats), so no number is ever buried under the cards and both
+      groups stay perfectly symmetric;
+   7. the hero seat 0, his fan, his tower and his amount plate are
+      not touched by this stage.
+   ============================================================ */
+
+/* ---------- 1. one flex group per side tower ---------- */
+html .arena .arena__inner .betspot[data-seat='1'],
+html .arena .arena__inner .betspot[data-seat='2'],
+html .arena .arena__inner .betspot[data-seat='3'],
+html .arena .arena__inner .betspot[data-seat='4'] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  width: max-content;
+  height: auto;
+  transform-origin: 50% 50%;
+  animation-name: betPopStage48 !important;
+}
+
+/* lower pair: the plate sits above the tower, the tower is anchored
+   by its bottom edge; upper pair: the plate sits below the tower,
+   the tower is anchored by its top edge */
+html .arena .arena__inner .betspot[data-seat='1'],
+html .arena .arena__inner .betspot[data-seat='4'] {
+  flex-direction: column-reverse;
+  --bet-shift: -100%;
+}
+
+html .arena .arena__inner .betspot[data-seat='2'],
+html .arena .arena__inner .betspot[data-seat='3'] {
+  flex-direction: column;
+  --bet-shift: 0%;
+}
+
+/* ---------- 2. the four anchors: fan centre, edge gap ---------- */
+html .arena .arena__inner .betspot[data-seat='1'] {
+  --bet-x: 29% !important;
+  --bet-y: calc(80.4% - 43.361px - var(--stage48-gap, 4.4px) + 1.571px) !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='4'] {
+  --bet-x: 71% !important;
+  --bet-y: calc(80.4% - 43.361px - var(--stage48-gap, 4.4px) + 1.571px) !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='2'] {
+  --bet-x: 29% !important;
+  --bet-y: calc(23.8% + 48.223px + var(--stage48-gap, 4.4px) - 6.286px) !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='3'] {
+  --bet-x: 71% !important;
+  --bet-y: calc(23.8% + 48.223px + var(--stage48-gap, 4.4px) - 6.286px) !important;
+}
+
+/* ---------- 3. the tower and the plate live in the flow ---------- */
+html .arena .arena__inner .betspot[data-seat='1'] .betspot__stack,
+html .arena .arena__inner .betspot[data-seat='2'] .betspot__stack,
+html .arena .arena__inner .betspot[data-seat='3'] .betspot__stack,
+html .arena .arena__inner .betspot[data-seat='4'] .betspot__stack {
+  position: static;
+  left: auto;
+  top: auto;
+  width: 44px;
+  transform: none;
+}
+
+html .arena .arena__inner .betspot[data-seat='1'] .betspot__amount,
+html .arena .arena__inner .betspot[data-seat='2'] .betspot__amount,
+html .arena .arena__inner .betspot[data-seat='3'] .betspot__amount,
+html .arena .arena__inner .betspot[data-seat='4'] .betspot__amount {
+  position: static;
+  left: auto;
+  top: auto;
+  margin: 0;
+  transform: none;
+  white-space: nowrap;
+}
+
+/* ---------- 4. the same pop, now around the real near edge ---------- */
+@keyframes betPopStage48 {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, var(--bet-shift, 0%)) scale(0.9);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, var(--bet-shift, 0%)) scale(1);
+  }
+}
+
+/* a static capture or reduced motion keeps the exact same anchor */
+html .arena .arena__inner .betspot[data-seat='1'],
+html .arena .arena__inner .betspot[data-seat='2'],
+html .arena .arena__inner .betspot[data-seat='3'],
+html .arena .arena__inner .betspot[data-seat='4'] {
+  transform: translate(-50%, var(--bet-shift, 0%));
+}

@@ -129,13 +129,17 @@ const SEAT_POINTS: readonly { x: number; y: number }[] = [
  * centred under their fan, both lower towers centred above their fan — always
  * on the centre side of the table, clear of the rail — and the hero's tower
  * sits on the very same horizontal line to the right of his cards.
+ *
+ * Stage 48: the four side towers take off from the very spot where the stage 48
+ * layout keeps them, 52 px off the fan centre, so the collecting flight starts
+ * on the ceramic itself instead of jumping out of open cloth.
  */
 const BET_SPOTS: readonly { x: number; y: number; dx: number; dy: number }[] = [
   { x: 50, y: 86.0, dx: 130, dy: 0 },
-  { x: 29.0, y: 80.4, dx: 0, dy: -80 },
-  { x: 29.0, y: 23.8, dx: 0, dy: 80 },
-  { x: 71.0, y: 23.8, dx: 0, dy: 80 },
-  { x: 71.0, y: 80.4, dx: 0, dy: -80 },
+  { x: 29.0, y: 80.4, dx: 0, dy: -52 },
+  { x: 29.0, y: 23.8, dx: 0, dy: 52 },
+  { x: 71.0, y: 23.8, dx: 0, dy: 52 },
+  { x: 71.0, y: 80.4, dx: 0, dy: -52 },
 ];
 
 const DEALER_ORIGIN = { x: 50, y: 7 };
@@ -259,8 +263,17 @@ function FeltCards({
     <div className={classes} data-seat={seat.seat} aria-hidden="true">
       {seat.holeCards.map((card, index) => {
         const open = index === 0;
-        const rot = seat.isHuman ? (open ? '-8deg' : '8deg') : open ? '-10deg' : '10deg';
-        const tx = seat.isHuman ? (open ? '-24px' : '24px') : open ? '-14px' : '14px';
+        /**
+         * Stage 48: the five fans are one mirrored group. The hero and the two
+         * left rivals cant counter-clockwise, the two right rivals cant the
+         * other way, so the left and the right pocket group are exact mirror
+         * images of each other and no fan leans "across" the table.
+         */
+        const mirror = !seat.isHuman && (seat.seat === 3 || seat.seat === 4) ? -1 : 1;
+        const tilt = seat.isHuman ? 8 : 10;
+        const spread = seat.isHuman ? 24 : 14;
+        const rot = `${open ? -tilt * mirror : tilt * mirror}deg`;
+        const tx = `${open ? -spread * mirror : spread * mirror}px`;
         const combo = faceUp && comboKeys.has(cardId(card));
         return (
           <span
@@ -629,6 +642,7 @@ export function TableArena({
             transformOrigin: 'center center',
             '--stage43-comp': `${(6 / scale).toFixed(4)}px`,
             '--stage46-dealer-shift': `${(3 / scale).toFixed(4)}px`,
+            '--stage48-gap': `${(3.5 / scale).toFixed(3)}px`,
           } as CSSProperties}
         >
           <div className="arena__shadow" aria-hidden="true" />
