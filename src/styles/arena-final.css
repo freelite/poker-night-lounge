@@ -1,0 +1,1531 @@
+/* ============================================================
+   STAGE 28 - FULL-SIZE FLUID ARENA AND CLEAN CLASSIC CARDS
+   The scene is the playfield itself: no sealed canvas, no
+   transform scale, no fixed 1440 x 820 frame.
+   ============================================================ */
+
+/* ---------- 1. the scene fills the central working zone ---------- */
+.arena {
+  --arena-w: 100%;
+  --arena-h: 100%;
+}
+
+.arena__viewport {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  overflow: hidden;
+}
+
+.arena__inner {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  transform: none;
+  transform-origin: 0 0;
+  will-change: auto;
+  backface-visibility: visible;
+
+  --table-top: 8.78%;
+  --table-bottom: 13.17%;
+
+  --ring-cy: 47.8%;
+  --ring-a: 44.86%;
+  --ring-b: 43.66%;
+
+  --row-top: 12.49%;
+  --row-side: 61.29%;
+  --row-bottom: 91.46%;
+}
+
+.arena__inner .arena__table {
+  left: 7.8%;
+  right: 7.8%;
+  top: var(--table-top);
+  bottom: var(--table-bottom);
+}
+
+/* Stage 34: the floating street / hand / blinds badge is gone from the
+   playfield; the same data already lives in the bottom strip. */
+
+/* ---------- 1a. chairs are measured against the playfield itself ---------- */
+.arena {
+  container-type: size;
+  container-name: arena;
+}
+
+.arena__chairs .chairspot {
+  --chair-w: clamp(112px, 16vh, 184px);
+  --chair-w: clamp(104px, 24cqh, 184px);
+}
+
+/* the two upper chairs sit a little deeper so their backs stay inside the scene */
+.arena__chairs .chairspot[data-seat='2'],
+.arena__chairs .chairspot[data-seat='3'],
+.arena .aseat[data-seat='2'],
+.arena .aseat[data-seat='3'] {
+  top: calc(var(--ring-cy) - var(--ring-b) * 0.80902 + 3%);
+}
+
+/* ---------- 2. one card geometry: 5 : 7, two corners, one centre ---------- */
+html .arena .playing-card,
+html .arena .playing-card--sm {
+  width: var(--card-w, 60px);
+  height: auto;
+  aspect-ratio: 5 / 7;
+  border-radius: 8px;
+  transform: none;
+}
+
+html .arena .playing-card .playing-card__face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+html .arena .playing-card .playing-card__face .playing-card__corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1px;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  z-index: 4;
+}
+
+html .arena .playing-card .playing-card__face .playing-card__corner--tl {
+  top: clamp(3px, calc(var(--card-w, 60px) * 0.075), 7px);
+  left: clamp(3px, calc(var(--card-w, 60px) * 0.075), 7px);
+  right: auto;
+  bottom: auto;
+  transform: none;
+}
+
+html .arena .playing-card .playing-card__face .playing-card__corner--br {
+  bottom: clamp(3px, calc(var(--card-w, 60px) * 0.075), 7px);
+  right: clamp(3px, calc(var(--card-w, 60px) * 0.075), 7px);
+  top: auto;
+  left: auto;
+  transform: rotate(180deg);
+}
+
+html .arena .playing-card .playing-card__face .playing-card__rank {
+  display: block;
+  margin: 0;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: clamp(11px, calc(var(--card-w, 60px) * 0.3), 28px);
+  line-height: 1;
+  letter-spacing: 0;
+  color: inherit;
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+  paint-order: normal;
+}
+
+html .arena .playing-card .playing-card__face .playing-card__suit {
+  display: block;
+  width: clamp(7px, calc(var(--card-w, 60px) * 0.13), 12px);
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0;
+  color: inherit;
+  opacity: 1;
+  filter: none;
+  text-shadow: none;
+}
+
+/* one big pip, dead centre, nothing around it */
+html .arena .playing-card .playing-card__center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  display: block;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  opacity: 1;
+  z-index: 2;
+}
+
+html .arena .playing-card .playing-card__center::before,
+html .arena .playing-card .playing-card__center::after {
+  content: none;
+  display: none;
+  background: none;
+}
+
+html .arena .playing-card .playing-card__face .playing-card__pip {
+  display: block;
+  width: clamp(18px, calc(var(--card-w, 60px) * 0.4), 30px);
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0;
+  color: inherit;
+  opacity: 1;
+  filter: none;
+}
+
+/* every extra ornament of the old deck is gone */
+html .arena .playing-card .playing-card__gloss,
+html .arena .playing-card .playing-card__face::before {
+  content: none;
+  display: none;
+  background: none;
+}
+
+/* ---------- 3. «Night Carbon»: matte coal, one thin closed cant ---------- */
+html[data-card-face='carbon'] .arena .playing-card .playing-card__face {
+  background: #0c0e14;
+  background-image: none;
+  border: 0;
+  color: #eab308;
+  outline: 0;
+  overflow: hidden;
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.7);
+}
+
+html[data-card-face='carbon'] .arena .playing-card .playing-card__face.is-black {
+  color: #eab308;
+}
+
+html[data-card-face='carbon'] .arena .playing-card .playing-card__face.is-red {
+  color: #e5484d;
+}
+
+html[data-card-face='carbon'] .arena .playing-card .playing-card__face::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  width: auto;
+  height: auto;
+  box-sizing: border-box;
+  border: 1px solid #eab308;
+  border-radius: 5px;
+  background: none;
+  box-shadow: none;
+  opacity: 1;
+  pointer-events: none;
+  z-index: 3;
+}
+
+html[data-card-face='carbon'] .arena .playing-card .playing-card__face.is-red::after {
+  border-color: #b91c1c;
+  opacity: 1;
+}
+
+html[data-four-color='on'] .arena .playing-card .playing-card__face.suit-spades {
+  color: #e5e7eb;
+}
+
+html[data-four-color='on'] .arena .playing-card .playing-card__face.suit-hearts {
+  color: #e5484d;
+}
+
+html[data-four-color='on'] .arena .playing-card .playing-card__face.suit-diamonds {
+  color: #3b82f6;
+}
+
+html[data-four-color='on'] .arena .playing-card .playing-card__face.suit-clubs {
+  color: #10b981;
+}
+
+/* ============================================================
+   STAGE 29 - SIX EVEN SEATS, THE DEALER IN FRONT OF THE RAIL,
+   BIGGER PODS, A CLOSED CARD CANT, EQUAL POT STACKS AND THE
+   CHAT TABS IN THE TOP STRIP
+   ============================================================ */
+
+/* ---------- 1. all six places on one ring, equal arcs ----------
+   the dealer is the sixth seat at twelve, the five chairs step
+   down the oval every 536 px of its perimeter, so the two upper
+   and the two lower chairs stand on the very same verticals */
+html .arena .arena__inner {
+  --seat-x-left: 16.3%;
+  --seat-x-right: 83.7%;
+  --seat-y-top: 20.93%;
+  --seat-y-side: 82.52%;
+  --seat-y-bottom: 90.2%;
+}
+
+html .arena .arena__chairs .chairspot {
+  --ox: 0px;
+  --oy: 0px;
+}
+
+html .arena .arena__chairs .chairspot[data-seat='0'] {
+  left: 50% !important;
+  top: var(--seat-y-bottom) !important;
+  --rot: 0deg !important;
+  --oy: -6px;
+}
+
+html .arena .arena__chairs .chairspot[data-seat='1'] {
+  left: var(--seat-x-left) !important;
+  top: var(--seat-y-side) !important;
+  --rot: 66.7deg !important;
+  --oy: -14px;
+}
+
+html .arena .arena__chairs .chairspot[data-seat='2'] {
+  left: var(--seat-x-left) !important;
+  top: var(--seat-y-top) !important;
+  --rot: 113.3deg !important;
+  --oy: -14px;
+}
+
+html .arena .arena__chairs .chairspot[data-seat='3'] {
+  left: var(--seat-x-right) !important;
+  top: var(--seat-y-top) !important;
+  --rot: -113.3deg !important;
+  --oy: -14px;
+}
+
+html .arena .arena__chairs .chairspot[data-seat='4'] {
+  left: var(--seat-x-right) !important;
+  top: var(--seat-y-side) !important;
+  --rot: -66.7deg !important;
+  --oy: -14px;
+}
+
+/* ---------- 2. the dealer is the sixth place: whole portrait in
+   front of the rail, his six towers on the very edge before him ---------- */
+html .arena .dealer {
+  top: 0 !important;
+  z-index: 60 !important;
+}
+
+html .arena .dealer-chips {
+  z-index: 62 !important;
+}
+
+/* ---------- 3. the four upper and side pods sit dead centre of
+   their chairs; the hero pod keeps its own place ---------- */
+html .arena .aseat[data-seat='0'] {
+  left: 50% !important;
+  top: var(--seat-y-bottom) !important;
+  translate: 0 -8px !important;
+}
+
+html .arena .aseat[data-seat='1'] {
+  left: var(--seat-x-left) !important;
+  top: var(--seat-y-side) !important;
+  translate: 13px -5px !important;
+}
+
+html .arena .aseat[data-seat='2'] {
+  left: var(--seat-x-left) !important;
+  top: var(--seat-y-top) !important;
+  translate: 13px 5px !important;
+}
+
+html .arena .aseat[data-seat='3'] {
+  left: var(--seat-x-right) !important;
+  top: var(--seat-y-top) !important;
+  translate: -13px 5px !important;
+}
+
+html .arena .aseat[data-seat='4'] {
+  left: var(--seat-x-right) !important;
+  top: var(--seat-y-side) !important;
+  translate: -13px -5px !important;
+}
+
+/* ---------- 4. bigger portraits, clearer names and stacks ---------- */
+html .arena .aseat {
+  --seat-w: 144px;
+}
+
+html .arena .aseat__pod,
+html .arena .aseat--human .aseat__pod {
+  width: 88px;
+  padding: 3px 3px 4px;
+}
+
+html .arena .aseat__avatar-wrap,
+html .arena .aseat--human .aseat__avatar-wrap {
+  width: 66px;
+  height: 74px;
+}
+
+html .arena .aseat__meta {
+  width: 88px;
+}
+
+html .arena .aseat__name {
+  font-size: 12.5px;
+  line-height: 1.1;
+}
+
+html .arena .aseat__stack {
+  font-size: 11.5px;
+  line-height: 1.1;
+}
+
+html .arena .aseat__stack-icon {
+  width: 13px;
+  height: 13px;
+}
+
+html .arena .aseat__action {
+  font-size: 11.5px;
+}
+
+/* ---------- 5. the fan and the bet follow every chair ---------- */
+html .arena .arena__inner .fcards[data-seat='0'] {
+  --fx: 50% !important;
+  --fy: 78% !important;
+}
+
+html .arena .arena__inner .fcards[data-seat='1'] {
+  --fx: 30% !important;
+  --fy: 73.81% !important;
+}
+
+html .arena .arena__inner .fcards[data-seat='2'] {
+  --fx: 30% !important;
+  --fy: 29.53% !important;
+}
+
+html .arena .arena__inner .fcards[data-seat='3'] {
+  --fx: 70% !important;
+  --fy: 29.53% !important;
+}
+
+html .arena .arena__inner .fcards[data-seat='4'] {
+  --fx: 70% !important;
+  --fy: 73.81% !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='0'] {
+  --bet-x: calc(50% + 85px) !important;
+  --bet-y: 78% !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='1'] {
+  --bet-x: calc(30% - 62px) !important;
+  --bet-y: 73.81% !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='2'] {
+  --bet-x: calc(30% - 62px) !important;
+  --bet-y: 29.53% !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='3'] {
+  --bet-x: calc(70% + 62px) !important;
+  --bet-y: 29.53% !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='4'] {
+  --bet-x: calc(70% + 62px) !important;
+  --bet-y: 73.81% !important;
+}
+
+/* ---------- 6. one thin, always closed cant: the outline follows
+   the rounded corners and is never eaten by the composite clip,
+   so the top line is drawn like the other three ---------- */
+html .arena .playing-card .playing-card__face {
+  overflow: visible;
+  outline: 1px solid rgba(226, 186, 96, 0.7) !important;
+  outline-offset: -5px !important;
+}
+
+html .arena .playing-card .playing-card__face.is-black {
+  outline-color: rgba(226, 186, 96, 0.7) !important;
+}
+
+html .arena .playing-card .playing-card__face.is-red {
+  outline-color: rgba(198, 74, 84, 0.78) !important;
+}
+
+html .arena .playing-card .playing-card__face::after {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* the index of every card lives in the top-left corner; a two
+   glyph «10» starts on the same axis as the letters and stands
+   clear of the suit, which never leaves its place */
+html .arena .playing-card .playing-card__face .playing-card__corner {
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: calc(var(--card-w, 60px) * 0.055);
+}
+
+html .arena .playing-card .playing-card__face .playing-card__rank {
+  text-align: left;
+  line-height: 0.92;
+  letter-spacing: -0.012em;
+}
+
+html .arena .playing-card .playing-card__face .playing-card__rank--wide {
+  letter-spacing: -0.055em;
+}
+
+html .arena .playing-card .playing-card__face .playing-card__suit {
+  margin: 0;
+}
+
+/* the same rule in «Ваша комбинация» */
+.minicard,
+.combocard .minicard {
+  align-items: flex-start;
+  gap: 2px;
+  padding-left: 2px;
+}
+
+.minicard .minicard__rank,
+.minicard__rank {
+  text-align: left;
+}
+
+.minicard__rank--wide {
+  letter-spacing: -0.06em;
+}
+
+/* ---------- 7. every pot stack is the dealer's stack: one width,
+   one chip diameter, one height, whatever the amount ---------- */
+html .arena .arena__bank-stack,
+html .arena .arena__pot--side .arena__bank-stack {
+  width: clamp(26px, 2.4vw, 36px) !important;
+  height: auto !important;
+}
+
+html .arena .arena__bank-svg {
+  width: 100% !important;
+  height: auto !important;
+  max-width: none !important;
+}
+
+/* ---------- 8. the chat tabs join the top strip, right after
+   «Отойти»; the raise block slides behind «Комбинации» ---------- */
+html .tbottom .tstrip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+}
+
+html .tstrip .tstrip__away {
+  flex: none;
+}
+
+html .tstrip__tabs {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+
+html .tstrip__tabs .chatdock__tab {
+  min-height: 26px;
+  height: 26px;
+  padding: 0 9px;
+  gap: 4px;
+  border-radius: 8px;
+  border-bottom: 1px solid transparent;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+html .tstrip__tabs .chatdock__tab-icon {
+  width: 12px;
+  height: 12px;
+}
+
+html .tstrip__tabs .chatdock__tab-count {
+  min-width: 13px;
+  height: 13px;
+  padding: 0 3px;
+  font-size: 8px;
+}
+
+html .tstrip__tabs .chatdock__tab.is-active::after {
+  content: none;
+  display: none;
+}
+
+html .tstrip__subtabs {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+
+html .tstrip__subtabs .chat__subtab {
+  min-height: 22px;
+  padding: 0 8px;
+  font-size: 9px;
+}
+
+html .tstrip__subtabs .chat__subtab-icon {
+  width: 10px;
+  height: 10px;
+}
+
+html .tstrip .tstrip__main {
+  flex: 1 1 auto;
+  min-width: 0;
+  grid-column: auto;
+}
+
+html .tstrip .tstrip__raise {
+  grid-template-columns: auto minmax(56px, 1fr) auto;
+  gap: 8px;
+}
+
+html .tstrip .tstrip__amount {
+  font-size: 8px;
+}
+
+html .tstrip .tstrip__amount b {
+  font-size: 13px;
+}
+
+html .tstrip .tstrip__preset {
+  height: 24px;
+  padding: 0 7px;
+  font-size: 9px;
+}
+
+/* the tabs left the dock: the message window takes the freed row */
+html .chatdock {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+html .chat {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+/* ============================================================
+   STAGE 30 - THE WHOLE PLAYFIELD IS ONE FIXED 1920 x 840 CANVAS
+   The oval table, the five chairs, the avatars, the pockets, the
+   board, the bank, the bets and the dealer live on one absolute
+   coordinate grid; the grid never reflows, it only scales as one
+   group by 0.86 of the largest fit inside the available area.
+   ============================================================ */
+
+/* ---------- 1. the table screen shares the lobby column ---------- */
+html .app-shell[data-screen='table'] .tscreen {
+  --screen-pad: clamp(14px, 2vw, 34px);
+  max-width: calc(1280px + var(--screen-pad) * 2);
+  padding-left: var(--screen-pad);
+  padding-right: var(--screen-pad);
+}
+
+/* ---------- 2. the available game area is the fitting box ---------- */
+html .arena .arena__viewport {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ---------- 3. the scene itself: a hard 1920 x 840 canvas ---------- */
+html .arena .arena__inner {
+  position: relative;
+  inset: auto;
+  flex: 0 0 auto;
+  width: 1920px;
+  height: 840px;
+  min-width: 1920px;
+  min-height: 840px;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  transform-origin: center center;
+  will-change: transform;
+  backface-visibility: hidden;
+
+  /* the canvas is a size container: 1cqw = 19.2px, 1cqh = 8.4px,
+     so every cloth metric stays frozen whatever the window does */
+  container-type: size;
+  container-name: scene;
+
+  /* one grid of percentages, immune to every window media query */
+  --table-top: 0.2%;
+  --table-bottom: 0.2%;
+
+  --ring-cy: 50%;
+  --ring-a: 46.9%;
+  --ring-b: 49.7%;
+
+  --row-top: 20.93%;
+  --row-side: 82.52%;
+  --row-bottom: 91.46%;
+
+  --table-depth: 10px;
+}
+
+/* ---------- 4. the table, the board and the dealer on the grid ----------
+   the column narrowed by a tenth, so the oval gives up 10 % of its width
+   and takes exactly that back in depth: 1460 x 727 of the canvas keeps
+   the whole felt and rail area of 1620 x 656 and turns the oval rounder */
+html .arena .arena__inner .arena__table {
+  left: 16.94%;
+  right: 16.94%;
+  top: var(--table-top);
+  bottom: var(--table-bottom);
+}
+
+html .arena .arena__center {
+  top: 46.7%;
+}
+
+html .arena .arena__potzone {
+  height: 58px;
+}
+
+html .arena .dealer-chips {
+  top: calc(var(--table-top) + 150px);
+  gap: 92px;
+}
+
+/* ---------- 5. every cloth metric in canvas pixels, never in vw / vh ---------- */
+html .arena .arena__board {
+  --card-w: 132px;
+}
+
+html .arena .fcards--hero {
+  --card-w: 103px;
+}
+
+html .arena .fcards--rival {
+  --card-w: 59px;
+}
+
+html .arena .fcards--rival.is-open {
+  --card-w: 71px;
+}
+
+html .arena .arena__rail-stitch {
+  inset: 1.9% 1.2%;
+}
+
+html .arena .arena__felt {
+  inset: 2.8% 1.9%;
+}
+
+html .arena .arena__chairs .chairspot {
+  --chair-w: 242px;
+}
+
+html .arena .dealer-chips__stack {
+  width: 34px;
+}
+
+html .arena .dealer-chips__stack--tall {
+  width: 40px;
+}
+
+html .arena .dealer__portrait {
+  width: 87px;
+  height: 98px;
+  border-radius: 16px;
+}
+
+html .arena .dealer__title {
+  font-size: 17px;
+}
+
+html .arena .arena__bank {
+  column-gap: 28px;
+}
+
+html .arena .arena__bank-stack,
+html .arena .arena__pot--side .arena__bank-stack {
+  width: 47px;
+}
+
+html .arena .arena__pot-value {
+  font-size: 24px;
+}
+
+html .arena .arena__pot--side .arena__pot-value {
+  font-size: 20px;
+}
+
+html .arena .arena__inner .betspot__stack {
+  width: 44px;
+}
+
+html .arena .arena__inner .betspot__amount {
+  font-size: 15.5px;
+}
+
+html .arena .aseat__name {
+  font-size: 14px;
+}
+
+html .arena .aseat__stack {
+  font-size: 15px;
+}
+
+html .arena .aseat__stack-icon {
+  width: 16px;
+  height: 16px;
+}
+
+html .arena .aseat__action {
+  font-size: 13px;
+}
+
+html .arena .aseat__crown {
+  width: 26px;
+  height: 26px;
+  top: -21px;
+}
+
+html .arena .aseat__crown-icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* ---------- 6. the pods keep their own size on the fixed canvas ---------- */
+html .arena .aseat {
+  --seat-w: 190px;
+}
+
+html .arena .aseat__pod,
+html .arena .aseat--human .aseat__pod {
+  width: 116px;
+  padding: 4px 4px 5px;
+}
+
+html .arena .aseat__avatar-wrap,
+html .arena .aseat--human .aseat__avatar-wrap {
+  width: 87px;
+  height: 98px;
+}
+
+html .arena .aseat__meta {
+  width: 116px;
+}
+
+/* ============================================================
+   STAGE 32 - THE PLAYFIELD GROWS BY HALF
+   The top bar and the chat stay on the 1280 px club column, while
+   the scene may use the full window width: that is the extra room
+   the 1.5x table needs on wide screens. It stays clipped to the
+   game zone between the panels and keeps its centre.
+   ============================================================ */
+html .app-shell[data-screen='table'] .tscreen {
+  overflow: visible;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html .app-shell[data-screen='table'] .tscreen__arena {
+  justify-self: center;
+  width: 100vw;
+  max-width: 100vw;
+}
+
+/* ============================================================
+   STAGE 33 - THE ROUNDER OVAL
+   The same felt area of 1460 x 727 is re-cut as 1269 x 836: the table
+   gives up 13 % of its width on both sides and takes exactly that
+   back in depth, so the oval turns rounder, the side chairs line up
+   with the panel edges and the cloth fills the room up to the top and
+   the bottom panels. The five places, their fans, their bets, the
+   dealer's towers and the board follow the new contour.
+   ============================================================ */
+html .arena .arena__inner .arena__shadow {
+  left: 12.5%;
+  right: 12.5%;
+  top: calc(var(--table-top) - 6px);
+  bottom: calc(var(--table-bottom) - 24px);
+}
+
+/* the two upper chairs hug the rounder shoulder of the rail */
+html .arena .arena__chairs .chairspot[data-seat='2'],
+html .arena .arena__chairs .chairspot[data-seat='3'] {
+  top: var(--seat-y-top) !important;
+}
+
+/* the dealer's six towers stand on the new top rim */
+html .arena .dealer-chips {
+  top: calc(var(--table-top) + 150px);
+}
+
+/* the board keeps the optical centre of the taller oval */
+html .arena .arena__center {
+  top: 46.7%;
+}
+
+/* ---------- the hero's own chair, in front of the near rail ---------- */
+html .arena .arena__chairs--front {
+  z-index: 4;
+}
+
+html .arena .arena__chairs--front .chairspot--front {
+  left: 50% !important;
+  top: 99.2% !important;
+  --rot: 0deg !important;
+  --ox: 0px;
+  --oy: -6px;
+  transform-origin: 50% 40%;
+}
+
+/* ============================================================
+   STAGE 35 - SIX EVEN PLACES ON THE RING, THE CHAIRS TUCKED
+   UNDER THE RAIL TO THE ARM RESTS, THE DEALER ABOVE HIS STACKS
+   The projected contour of the current cloth is an ellipse with
+   its centre at (960, 438.5) and half axes of 632.5 x 411.9.
+   The dealer takes the twelfth hour; the five chairs stand on the
+   same rays every 60 degrees and every one of them is pushed
+   38 px past the rail, so the front lip of its cushion slides
+   under the cloth and a 7 px gap stays in front of the arm rests.
+   ============================================================ */
+
+/* ---------- 1. every chair rides one ring and looks at the centre ---------- */
+html .arena .arena__chairs .chairspot,
+html .arena .arena__chairs--front .chairspot {
+  --ox: 0px;
+  --oy: 0px;
+  --out-x: 0px;
+  --out-y: 0px;
+  transform-origin: 50% 50%;
+}
+
+/* eight o'clock, 240 degrees on the ring: the lower left chair */
+html .arena .arena__chairs .chairspot[data-seat='1'],
+html .arena .arena__chairs--front .chairspot[data-seat='1'] {
+  left: 453.8px !important;
+  top: 730.8px !important;
+  --rot: 60deg !important;
+  --ox: 0px !important;
+  --oy: 0px !important;
+  --out-x: -22.5px;
+  --out-y: 13px;
+}
+
+/* ten o'clock, 300 degrees on the ring: the upper left chair */
+html .arena .arena__chairs .chairspot[data-seat='2'],
+html .arena .arena__chairs--front .chairspot[data-seat='2'] {
+  left: 453.8px !important;
+  top: 146.3px !important;
+  --rot: 120deg !important;
+  --ox: 0px !important;
+  --oy: 0px !important;
+  --out-x: -22.5px;
+  --out-y: -13px;
+}
+
+/* two o'clock, 60 degrees on the ring: the upper right chair */
+html .arena .arena__chairs .chairspot[data-seat='3'],
+html .arena .arena__chairs--front .chairspot[data-seat='3'] {
+  left: 1466.2px !important;
+  top: 146.3px !important;
+  --rot: -120deg !important;
+  --ox: 0px !important;
+  --oy: 0px !important;
+  --out-x: 22.5px;
+  --out-y: -13px;
+}
+
+/* four o'clock, 120 degrees on the ring: the lower right chair */
+html .arena .arena__chairs .chairspot[data-seat='4'],
+html .arena .arena__chairs--front .chairspot[data-seat='4'] {
+  left: 1466.2px !important;
+  top: 730.8px !important;
+  --rot: -60deg !important;
+  --ox: 0px !important;
+  --oy: 0px !important;
+  --out-x: 22.5px;
+  --out-y: 13px;
+}
+
+/* six o'clock, 180 degrees on the ring: the hero's own chair */
+html .arena .arena__chairs .chairspot[data-seat='0'],
+html .arena .arena__chairs--front .chairspot[data-seat='0'] {
+  left: 960px !important;
+  top: 888.4px !important;
+  --rot: 0deg !important;
+  --ox: 0px !important;
+  --oy: 0px !important;
+  --out-x: 0px;
+  --out-y: 30px;
+}
+
+/* ---------- 2. every avatar sits dead centre of its own leather chair ----------
+   the pod is 139.4 px high and its square portrait hangs 16.7 px above the pod
+   centre, so the pod centre drops exactly that much under the chair centre:
+   the portrait is centred on the cushion, the name plate follows beneath it. */
+html .arena .aseat {
+  translate: 0 0 !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+html .arena .aseat[data-seat='0'] {
+  translate: 0 0 !important;
+  left: 960px !important;
+  top: 905.1px !important;
+}
+
+html .arena .aseat[data-seat='1'] {
+  translate: 0 0 !important;
+  left: 453.8px !important;
+  top: 747.5px !important;
+}
+
+html .arena .aseat[data-seat='2'] {
+  translate: 0 0 !important;
+  left: 453.8px !important;
+  top: 163px !important;
+}
+
+html .arena .aseat[data-seat='3'] {
+  translate: 0 0 !important;
+  left: 1466.2px !important;
+  top: 163px !important;
+}
+
+html .arena .aseat[data-seat='4'] {
+  translate: 0 0 !important;
+  left: 1466.2px !important;
+  top: 747.5px !important;
+}
+
+/* ---------- 3. the dealer of the sixth place: caption and portrait clear
+   of the rail, his six towers standing on the cloth right before him ---------- */
+html .arena .dealer {
+  top: -26px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  z-index: 60 !important;
+}
+
+html .arena .dealer__title {
+  order: -1;
+  margin: 0;
+}
+
+html .arena .dealer__portrait {
+  order: 1;
+}
+
+/* the six stacks keep their shapes and simply stand 100 px onto the cloth,
+   under the portrait line, so not one chip touches the dealer */
+html .arena .dealer-chips {
+  top: 202px !important;
+  z-index: 62 !important;
+}
+
+/* ---------- 4. every fan and every bet follow the new rays ---------- */
+html .arena .arena__inner .fcards[data-seat='0'] {
+  --fx: 50% !important;
+  --fy: 85.2% !important;
+}
+
+html .arena .arena__inner .fcards[data-seat='1'] {
+  --fx: 30.8% !important;
+  --fy: 77.6% !important;
+}
+
+html .arena .arena__inner .fcards[data-seat='2'] {
+  --fx: 30.8% !important;
+  --fy: 26.8% !important;
+}
+
+html .arena .arena__inner .fcards[data-seat='3'] {
+  --fx: 69.2% !important;
+  --fy: 26.8% !important;
+}
+
+html .arena .arena__inner .fcards[data-seat='4'] {
+  --fx: 69.2% !important;
+  --fy: 77.6% !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='0'] {
+  --bet-x: calc(50% + 92px) !important;
+  --bet-y: 85.2% !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='1'] {
+  --bet-x: calc(30.8% - 68px) !important;
+  --bet-y: 77.6% !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='2'] {
+  --bet-x: calc(30.8% - 68px) !important;
+  --bet-y: 26.8% !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='3'] {
+  --bet-x: calc(69.2% + 68px) !important;
+  --bet-y: 26.8% !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='4'] {
+  --bet-x: calc(69.2% + 68px) !important;
+  --bet-y: 77.6% !important;
+}
+
+/* ============================================================
+   STAGE 36 - THE SCENE STEPS BACK BY 5 %, THE SIX PORTRAITS DO NOT
+   The 1920 x 840 canvas is fitted by one factor that now carries an
+   extra 0.95 (SCENE_SHRINK in TableArena), so the oval table, the
+   five leather chairs, every fan, every bet and every chip tower
+   shrink together and the group keeps its exact centre between the
+   top bar and the chat panel. The five player pods and the dealer
+   card ride the very same seats but are counter-scaled by 1 / 0.95,
+   so their portraits, nicknames, stacks and the «КРУПЬЕ» caption
+   stay at the Stage 35 size while the cloth under them gets smaller.
+   ============================================================ */
+html .arena {
+  --scene-avatar-keep: 1.0526316;
+}
+
+/* the pods keep their own size, anchored on their seat point */
+html .arena .aseat {
+  transform: translate(-50%, -50%) scale(var(--scene-avatar-keep)) !important;
+  transform-origin: 50% 50%;
+}
+
+/* the dealer keeps his caption and portrait, pinned to the top centre */
+html .arena .dealer {
+  transform: translateX(-50%) scale(var(--scene-avatar-keep)) !important;
+  transform-origin: 50% 0;
+}
+
+/* ============================================================
+   STAGE 37 - THE DEALER RISES TO THE RAIL, HIS SIX RACKS BECOME
+   ONE MONOLITHIC BLOCK, SIX EVEN PLACES ON THE PROJECTED OVAL,
+   THE CHAIRS TUCKED TO THE ARM RESTS, THE AVATARS CENTRED IN
+   THEIR CHAIRS, ONE CONGRUENT FLOOR SHADOW, A 5 % SMALLER CARD
+   BOARD AND ONE CHIP SCALE FOR EVERY POT STACK
+   The projected contour of the cloth runs from (326.8, 26.7) to
+   (1593.2, 850.3) with its centre at (960, 438.5); the six places
+   are cut by equal length of that contour, starting at the dealer
+   at twelve o'clock.
+   ============================================================ */
+
+/* ---------- 1. the dealer: the lower edge of his portrait frame
+   comes down to the inner edge of the top rail (y = 49.7), and the
+   six racks become one inseparable block right under his portrait ---------- */
+html .arena .dealer {
+  top: -73px !important;
+}
+
+html .arena .dealer-chips {
+  left: 50% !important;
+  top: var(--rack-top, 90px) !important;
+  width: var(--rack-w, 0px) !important;
+  height: var(--rack-h, 0px) !important;
+  transform: translateX(-50%) !important;
+  transform-origin: 50% 50% !important;
+  filter: drop-shadow(0 10px 13px rgba(0, 0, 0, 0.52)) !important;
+}
+
+/* every tower sits centred on its own frozen offset from the single rack
+   anchor, exactly as before Stage 37, so all six stacks stay visible */
+html .arena .dealer-chips .dealer-chips__slot,
+html .arena .dealer-chips .dealer-chips__slot--tall {
+  position: absolute !important;
+  left: 0 !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: 0 !important;
+  z-index: var(--cz, 3);
+  transform: translate3d(calc(-50% + var(--dx, 0px)), var(--dy, 0px), 0) !important;
+}
+
+/* ---------- 2. six even places on the projected oval: the dealer at
+   twelve, the five chairs every 1/6 of the contour, each one square to
+   the rail and pushed under it until an 8 px gap stays in front of both
+   arm rests ---------- */
+html .arena .arena__chairs .chairspot[data-seat='1'],
+html .arena .arena__chairs--front .chairspot[data-seat='1'] {
+  left: 421.8px !important;
+  top: 711.5px !important;
+  --rot: 41.17deg !important;
+}
+
+html .arena .arena__chairs .chairspot[data-seat='2'],
+html .arena .arena__chairs--front .chairspot[data-seat='2'] {
+  left: 427.7px !important;
+  top: 182.9px !important;
+  --rot: 137.08deg !important;
+}
+
+html .arena .arena__chairs .chairspot[data-seat='3'],
+html .arena .arena__chairs--front .chairspot[data-seat='3'] {
+  left: 1492.3px !important;
+  top: 182.9px !important;
+  --rot: -137.08deg !important;
+}
+
+html .arena .arena__chairs .chairspot[data-seat='4'],
+html .arena .arena__chairs--front .chairspot[data-seat='4'] {
+  left: 1498.2px !important;
+  top: 711.5px !important;
+  --rot: -41.17deg !important;
+}
+
+html .arena .arena__chairs .chairspot[data-seat='0'],
+html .arena .arena__chairs--front .chairspot[data-seat='0'] {
+  left: 960px !important;
+  top: 885.3px !important;
+  --rot: 0deg !important;
+}
+
+/* the cushion slides under the cloth: the chair itself rides below
+   the table, so the near rail really covers its front lip */
+html .arena .arena__chairs--front {
+  z-index: 1 !important;
+}
+
+/* ---------- 3. every avatar sits dead centre of its own chair ---------- */
+html .arena .aseat[data-seat='0'] {
+  left: 960px !important;
+  top: 902.9px !important;
+}
+
+html .arena .aseat[data-seat='1'] {
+  left: 421.8px !important;
+  top: 729.1px !important;
+}
+
+html .arena .aseat[data-seat='2'] {
+  left: 427.7px !important;
+  top: 200.5px !important;
+}
+
+html .arena .aseat[data-seat='3'] {
+  left: 1492.3px !important;
+  top: 200.5px !important;
+}
+
+html .arena .aseat[data-seat='4'] {
+  left: 1498.2px !important;
+  top: 729.1px !important;
+}
+
+/* ---------- 4. one deep, soft floor shadow that repeats the cloth:
+   the very same box and the very same 9 deg tilt as the table, pushed
+   a little down the floor, so its oval is congruent to the rail ---------- */
+html .arena .arena__inner .arena__shadow {
+  left: 16.94%;
+  right: 16.94%;
+  top: var(--table-top);
+  bottom: var(--table-bottom);
+  border-radius: 50%;
+  transform: rotateX(9deg);
+  transform-origin: 50% 56%;
+  translate: 0 24px;
+  background: #04060a;
+  filter: blur(28px);
+  opacity: 0.98;
+  z-index: 1;
+}
+
+/* the soft pool the near rail leaves further down the floor */
+html .arena .arena__inner .arena__shadow::after {
+  content: '';
+  position: absolute;
+  left: 1%;
+  right: 1%;
+  top: 30%;
+  bottom: -10%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 90% 76% at 50% 56%,
+    rgba(4, 6, 10, 0.97) 0 44%,
+    rgba(4, 6, 10, 0.76) 66%,
+    rgba(4, 6, 10, 0.34) 85%,
+    rgba(4, 6, 10, 0) 100%
+  );
+  filter: blur(40px);
+}
+
+/* ---------- 5. the card board is exactly 5 % smaller, still centred ---------- */
+html .arena .arena__inner .arena__board {
+  transform: scale(0.95);
+  transform-origin: 50% 50%;
+}
+
+/* ---------- 6. every pot stack is exactly the player's bet chip:
+   one width, one chip diameter, one base line for the neighbours ---------- */
+html .arena .arena__bank,
+html .arena .arena__bank.is-collecting {
+  align-items: flex-end;
+  gap: 24px;
+}
+
+html .arena .arena__pot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+html .arena .arena__bank-stack,
+html .arena .arena__pot--side .arena__bank-stack {
+  width: 44px !important;
+  height: auto !important;
+}
+
+html .arena .arena__bank-svg,
+html .arena .arena__pot--side .arena__bank-svg {
+  width: 100% !important;
+  height: auto !important;
+}
+
+html .arena .arena__pot-value,
+html .arena .arena__pot--side .arena__pot-value {
+  min-height: 28px;
+  display: block;
+}
+
+/* ============================================================
+   STAGE 39 - EVERY CHAIR IS 20 % NARROWER ACROSS ITS OWN AXIS,
+   THE HERO CHAIR HANGS 7-8 PX OFF THE NEAR RAIL
+   The chair art is squeezed by scaleX(0.8) around its own centre,
+   so all five chairs sit on their exact left/top and --rot, the
+   height of every chair is untouched and the player pods stay
+   the same size and dead centre of their cushions.
+   ============================================================ */
+html .arena .arena__chairs .chairspot__art {
+  transform: scaleX(0.8) !important;
+  transform-origin: 50% 50% !important;
+}
+
+/* the near chair drops 1 px, so both armrest tips clear the outer
+   edge of the rail by 7.5 px after the 20 % narrowing */
+html .arena .arena__chairs .chairspot[data-seat='0'],
+html .arena .arena__chairs--front .chairspot[data-seat='0'] {
+  top: 886.3px !important;
+}
+
+/* ============================================================
+   STAGE 40 - THE SIX RACKS RISE TO THE DEALER FRAME, AND THE
+   POCKET FAN TURNS INTO A CLASSIC POKER FAN
+   The single rack block keeps every tower at its frozen offset and
+   simply climbs 112 canvas px, so the top edge of the purple stack
+   meets the lower edge of the dealer portrait frame (y = 51.9). The
+   racks stay above the frame (z-index 62 over 60) and stand on the
+   felt instead of below the portrait.
+
+   Every two-card fan is drawn like a live deck: the right (second)
+   card lies on top of the left one, so both top-left indices stay
+   readable, and the left card keeps a 28-48 px strip of its own
+   top-left corner open instead of being covered by its neighbour.
+   ============================================================ */
+
+/* the right card of every fan is always painted over the left one */
+html .arena .fcards .fcard {
+  z-index: 1;
+}
+
+html .arena .fcards .fcard + .fcard {
+  z-index: 2;
+}
+
+html .arena .fcards .fcard .playing-card__corner--tl {
+  overflow: visible;
+}
+
+
+/* ============================================================
+   STAGE 41 - THE TWO UPPER CHAIRS STEP OFF THE RAIL, ONE DEGREE
+   ON BOTH LOWER FLANKS, THE HERO CHAIR ON 7-8 PX, A HAIRLINE GOLD
+   CONTOUR ON AN EMPTY SEAT, A FROZEN BANK UNDER A RESERVED BOARD
+   AND THE DEALER RACKS 3 PX LOWER
+
+   The projected outer edge of the rail is the ellipse with its
+   centre at (960, 438.5) and half axes of 634.8 x 413.16. The front
+   corner of every arm rest is the point (local x = 14 / 206 of the
+   chair art, local y = 48), already squeezed by the Stage 39
+   scaleX(0.8), and every gap below is the exact distance of that
+   corner to the rail.
+   ============================================================ */
+
+/* ---------- 1. the upper left and upper right chairs step 9 px out
+   along their own radial axis: both arm rests of each chair now stand
+   7.3-7.6 px clear of the outer rail edge (was -1.0 / -1.2 px, i.e. the
+   arm rests still sat under the rail). The pod rides the very same
+   vector, so the portrait stays dead centre of its cushion. ---------- */
+html .arena .arena__chairs .chairspot[data-seat='2'],
+html .arena .arena__chairs--front .chairspot[data-seat='2'] {
+  left: 421.78px !important;
+  top: 176.53px !important;
+}
+
+html .arena .arena__chairs .chairspot[data-seat='3'],
+html .arena .arena__chairs--front .chairspot[data-seat='3'] {
+  left: 1498.22px !important;
+  top: 176.53px !important;
+}
+
+html .arena .aseat[data-seat='2'] {
+  left: 421.78px !important;
+  top: 194.13px !important;
+}
+
+html .arena .aseat[data-seat='3'] {
+  left: 1498.22px !important;
+  top: 194.13px !important;
+}
+
+/* ---------- 2. both lower flank chairs turn exactly one degree:
+   the left one clockwise (41.17 -> 42.17), the right one counter
+   clockwise (-41.17 -> -42.17). Their left/top and the pods do not
+   move, so the portraits stay centred. ---------- */
+html .arena .arena__chairs .chairspot[data-seat='1'],
+html .arena .arena__chairs--front .chairspot[data-seat='1'] {
+  --rot: 42.17deg !important;
+}
+
+html .arena .arena__chairs .chairspot[data-seat='4'],
+html .arena .arena__chairs--front .chairspot[data-seat='4'] {
+  --rot: -42.17deg !important;
+}
+
+/* ---------- 3. the hero chair slides another 0.4 px off the near rail:
+   both arm rests now stand 7.9 px clear of the outer rail edge, the
+   bottom pod follows and keeps its own centre. ---------- */
+html .arena .arena__chairs .chairspot[data-seat='0'],
+html .arena .arena__chairs--front .chairspot[data-seat='0'] {
+  top: 886.7px !important;
+}
+
+html .arena .aseat[data-seat='0'] {
+  top: 903.3px !important;
+}
+
+/* ---------- 4. the empty seat answers with a hairline golden contour
+   that follows the chair art itself: three tight, low alpha shadows,
+   no fill, no halo; the filter fades in and out with the slide. ---------- */
+html .arena .chairspot--vacant .chairspot__art {
+  transition: filter 0.5s ease;
+  filter: drop-shadow(0 0 1.6px rgba(255, 230, 164, 0))
+    drop-shadow(0 0 4.5px rgba(246, 198, 98, 0)) drop-shadow(0 0 10px rgba(246, 198, 98, 0));
+}
+
+html .arena .chairspot--vacant:hover .chairspot__art,
+html .arena .chairspot--vacant:focus-visible .chairspot__art {
+  filter: drop-shadow(0 0 1.6px rgba(255, 236, 176, 0.95))
+    drop-shadow(0 0 4.5px rgba(246, 198, 98, 0.5)) drop-shadow(0 0 10px rgba(246, 198, 98, 0.16));
+}
+
+html .arena .chairspot__glow {
+  display: none !important;
+}
+
+/* ---------- 5. the card board reserves its own height on every street:
+   five 132 px cards are 184.8 px high, so the pot zone under the board
+   starts at the same y on the preflop, the flop, the turn and the river
+   and the bank never jumps when the board appears. ---------- */
+html .arena .arena__inner .arena__board {
+  min-height: calc(var(--card-w, 132px) * 1.4);
+}
+
+html .arena .arena__inner .arena__board-gap {
+  height: calc(var(--card-w, 132px) * 1.4);
+  aspect-ratio: 5 / 7;
+}
+
+/* the yellow pot figure sits strictly on the vertical axis of its own stack */
+html .arena .arena__pot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+html .arena .arena__pot-value,
+html .arena .arena__pot--side .arena__pot-value {
+  display: block;
+  align-self: stretch;
+  text-align: center;
+}
+
+/* every collected bet starts on its own bet spot and lands dead centre of
+   the frozen bank spot under the board (--cdx / --cdy from the arena) */
+html .arena .arena__collect-chip .arena__collect-svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  width: 24px;
+}
+
+/* ============================================================
+   STAGE 42 - THE WINNER PLATE DROPS BELOW THE FIVE BOARD CARDS
+   The winner banner is out of flow and keeps its absolute position,
+   so the board never moves. It starts 20 px under the lower edge of
+   the cards: the 132 px cards are 184.8 px high, the board is drawn
+   5 % smaller (175.56 px) and centred on y = 46.7 % of the 840 px
+   canvas, so the visual lower edge sits at 449.1 px and the plate
+   starts at 469.3 px. The old fadeUp keyframes are replaced, because
+   they forced translate(-50%, -50%) and would pull the plate back up
+   over the cards.
+   ============================================================ */
+html .arena .arena__inner .arena__result {
+  top: calc(46.7% + 77px) !important;
+  transform: translateX(-50%) !important;
+  animation: resultDropBelowBoard 0.4s ease both !important;
+}
+
+@keyframes resultDropBelowBoard {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* ============================================================
+   STAGE 43 - THE WHOLE TABLE RISES 6 PX, THE HERO SEAT STAYS PUT
+   The scene canvas gets one screen-space translateY(-6px) in front of
+   the fitted scale, so the oval, the dealer and all six racks, the four
+   other chairs, every pod, the board, the bets and the bank rise by
+   exactly 6 CSS px at any window size. The hero's pod, chair, pocket
+   fan and bet are pulled back by 6 / scale canvas px (the --stage43-comp
+   variable set inline with the current scale), so they keep their old
+   on-screen coordinates to the pixel.
+   ============================================================ */
+html .arena .aseat[data-seat='0'] {
+  translate: 0 var(--stage43-comp, 6px) !important;
+}
+
+html .arena .arena__chairs .chairspot[data-seat='0'],
+html .arena .arena__chairs--front .chairspot[data-seat='0'] {
+  translate: 0 var(--stage43-comp, 6px) !important;
+}
+
+html .arena .arena__inner .fcards[data-seat='0'] {
+  translate: 0 var(--stage43-comp, 6px) !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='0'] {
+  translate: 0 var(--stage43-comp, 6px) !important;
+}
