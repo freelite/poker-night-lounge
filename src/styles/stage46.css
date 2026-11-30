@@ -1,0 +1,149 @@
+/* ============================================================
+   STAGE 46 — ONE FRAME FROM ZERO, SCREEN-ALIGNED BETS, DEALER +3
+   1. the inner cant is no longer a CSS border: every face now has
+      its own absolutely positioned SVG <rect> (strokeWidth 1.5),
+      inset exactly 4 px with rx 5, so no size, transform, fractional
+      scale or composite clip can ever eat the top line again;
+   2. the whole deck answers two inks only: pure gold #facc15 for
+      spades and clubs, saturated ruby #e11d48 for hearts and diamonds;
+   3. the pocket fans step toward their own rail and every bet tower
+      follows the screen axes — above both upper fans, below both lower
+      fans, to the right of the hero fan on one horizontal line;
+   4. the six dealer racks drop by exactly 3 screen px, internal
+      offsets untouched;
+   5. a bare high card never glows: the rim starts from a pair upwards
+      (handRanker.highlightCardIds).
+   ============================================================ */
+
+/* ---------- 1. the inner contour, drawn from scratch on every card ---------- */
+html .playing-card .playing-card__frame,
+html .arena .playing-card .playing-card__frame,
+html .tbottom__side .combocard__cards .playing-card__frame {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  right: auto;
+  bottom: auto;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  margin: 0;
+  padding: 0;
+  display: block;
+  overflow: visible;
+  border: 0 !important;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  opacity: 1 !important;
+  pointer-events: none;
+  z-index: 7;
+}
+
+html .playing-card .playing-card__frame rect,
+html .arena .playing-card .playing-card__frame rect,
+html .tbottom__side .combocard__cards .playing-card__frame rect {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5 !important;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---------- 2. two royal inks, never a dull tint ---------- */
+html .playing-card .playing-card__face.suit-spades,
+html .playing-card .playing-card__face.suit-clubs,
+html .arena .playing-card .playing-card__face.suit-spades,
+html .arena .playing-card .playing-card__face.suit-clubs,
+html[data-four-color='on'] .playing-card .playing-card__face.suit-spades,
+html[data-four-color='on'] .playing-card .playing-card__face.suit-clubs,
+html[data-four-color='on'] .arena .playing-card .playing-card__face.suit-spades,
+html[data-four-color='on'] .arena .playing-card .playing-card__face.suit-clubs {
+  color: #facc15 !important;
+}
+
+html .playing-card .playing-card__face.suit-hearts,
+html .playing-card .playing-card__face.suit-diamonds,
+html .arena .playing-card .playing-card__face.suit-hearts,
+html .arena .playing-card .playing-card__face.suit-diamonds,
+html[data-four-color='on'] .playing-card .playing-card__face.suit-hearts,
+html[data-four-color='on'] .playing-card .playing-card__face.suit-diamonds,
+html[data-four-color='on'] .arena .playing-card .playing-card__face.suit-hearts,
+html[data-four-color='on'] .arena .playing-card .playing-card__face.suit-diamonds {
+  color: #e11d48 !important;
+}
+
+html .playing-card .playing-card__face.suit-spades .playing-card__frame,
+html .playing-card .playing-card__face.suit-clubs .playing-card__frame,
+html .arena .playing-card .playing-card__face.suit-spades .playing-card__frame,
+html .arena .playing-card .playing-card__face.suit-clubs .playing-card__frame {
+  color: #facc15 !important;
+}
+
+html .playing-card .playing-card__face.suit-hearts .playing-card__frame,
+html .playing-card .playing-card__face.suit-diamonds .playing-card__frame,
+html .arena .playing-card .playing-card__face.suit-hearts .playing-card__frame,
+html .arena .playing-card .playing-card__face.suit-diamonds .playing-card__frame {
+  color: #e11d48 !important;
+}
+
+/* ---------- 3. exact screen placement of the five fans ---------- */
+html .arena .arena__inner .fcards[data-seat='0'] {
+  --fx: 50% !important;
+  --fy: 86% !important;
+}
+
+html .arena .arena__inner .fcards[data-seat='1'] {
+  --fx: 29.6% !important;
+  --fy: 79% !important;
+}
+
+html .arena .arena__inner .fcards[data-seat='2'] {
+  --fx: 29.6% !important;
+  --fy: 25.4% !important;
+}
+
+html .arena .arena__inner .fcards[data-seat='3'] {
+  --fx: 70.4% !important;
+  --fy: 25.4% !important;
+}
+
+html .arena .arena__inner .fcards[data-seat='4'] {
+  --fx: 70.4% !important;
+  --fy: 79% !important;
+}
+
+/* ---------- 4. every bet tower on the screen axis of its own fan ----------
+   both upper towers: centred above the fan, clear of the top rail;
+   both lower towers: centred below the fan, clear of the near rail;
+   the hero tower: on the very same line, strictly to the right. */
+html .arena .arena__inner .betspot[data-seat='0'] {
+  --bet-x: calc(50% + 130px) !important;
+  --bet-y: 86% !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='1'] {
+  --bet-x: 29.6% !important;
+  --bet-y: calc(79% + 92px) !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='2'] {
+  --bet-x: 29.6% !important;
+  --bet-y: calc(25.4% - 92px) !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='3'] {
+  --bet-x: 70.4% !important;
+  --bet-y: calc(25.4% - 92px) !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='4'] {
+  --bet-x: 70.4% !important;
+  --bet-y: calc(79% + 92px) !important;
+}
+
+/* ---------- 5. the six dealer racks: one block, exactly 3 screen px lower ---------- */
+html .arena .dealer-chips {
+  top: calc(var(--rack-top, 100px) + var(--stage46-dealer-shift, 3px)) !important;
+  transform: translateX(-50%) !important;
+}
+

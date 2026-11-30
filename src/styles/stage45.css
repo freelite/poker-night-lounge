@@ -62,18 +62,7 @@ html[data-four-color='on'] .arena .playing-card .playing-card__face.suit-diamond
   color: #be123c !important;
 }
 
-/* the thin closed cant on all four sides, 4 px from the edge */
-html .playing-card .playing-card__frame,
-html .arena .playing-card .playing-card__frame {
-  position: absolute;
-  inset: 4px;
-  display: block;
-  border: 1px solid currentColor;
-  border-radius: 5px;
-  opacity: 0.92;
-  pointer-events: none;
-  z-index: 3;
-}
+/* the closed cant itself is drawn from scratch by Stage 46 (SVG rect, 1.5 px) */
 
 /* ---------- 2. the two corners are one geometry, rotated by 180 ---------- */
 html .playing-card .playing-card__face .playing-card__corner,
@@ -271,11 +260,6 @@ html .tbottom__side .combocard__cards .playing-card {
 
 html .tbottom__side .combocard__cards .playing-card__face {
   border-radius: 5px;
-}
-
-html .tbottom__side .combocard__cards .playing-card__frame {
-  inset: 3px;
-  border-radius: 3px;
 }
 
 html .tbottom__side .combocard__ghost {

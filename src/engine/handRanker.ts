@@ -252,9 +252,14 @@ export function evaluateHand(cards: readonly Card[]): HandResult {
   );
 }
 
-/** The exact ids of the cards to rim in gold, in one call for all three places. */
+/**
+ * The exact ids of the cards to rim in gold, in one call for all three places.
+ * A bare high card is not a combination: from Stage 46 the rim appears strictly
+ * from a pair upwards, so the lone highest card never glows on the preflop, the
+ * flop, the turn, the river or in «Ваша комбинация».
+ */
 export function highlightCardIds(hand: HandResult | null | undefined): string[] {
-  if (!hand) return [];
+  if (!hand || hand.categoryRank < CATEGORY_RANK.pair) return [];
   return hand.comboCards.map(cardId);
 }
 

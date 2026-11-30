@@ -239,7 +239,9 @@ export function PlayingCard({
           <span className={rankClass}>{label}</span>
           <SuitIcon suit={card.suit} className="playing-card__suit" />
         </div>
-        <span className="playing-card__frame" aria-hidden="true" />
+        <svg className="playing-card__frame" aria-hidden="true" focusable="false">
+          <rect x="0" y="0" width="100%" height="100%" rx="5" ry="5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
       </div>
     </div>
   );
