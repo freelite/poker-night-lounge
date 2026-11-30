@@ -157,7 +157,8 @@ interface DealerStack {
  * has a frozen size and every tower sits at its own absolute pixel offset, so
  * the towers can never drift apart again, whatever the window does.
  */
-const DEALER_CHIPS = { width: 0, height: 0, top: 95 };
+/** Stage 44: the whole rack block sits 2 px lower on the rail. */
+const DEALER_CHIPS = { width: 0, height: 0, top: 97 };
 
 /**
  * Six live towers in their pre-Stage 37 order: the tall gold and the tall

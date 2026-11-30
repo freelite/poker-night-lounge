@@ -7,7 +7,7 @@ import { clamp, formatChips } from '../../utils/format';
 import { sound } from '../../utils/sound';
 import { ChairIcon } from '../icons/Icons';
 import { ActionDock } from './ActionDock';
-import { ChatDock, ChatTabs, type ChatTab, type MainTab } from './ChatDock';
+import { ChatDock, ChatTabs, type MainTab } from './ChatDock';
 import { ComboCard } from './ComboCard';
 
 export interface TableBottomProps {
@@ -43,8 +43,7 @@ export function TableBottom({
   const minRaise = legal?.minRaiseTo ?? 0;
   const maxRaise = legal?.maxRaiseTo ?? 0;
   const [raiseTo, setRaiseTo] = useState(minRaise);
-  const [tab, setTab] = useState<MainTab>('chat');
-  const [chatTab, setChatTab] = useState<ChatTab>('general');
+  const [tab, setTab] = useState<MainTab>('general');
 
   useEffect(() => {
     setRaiseTo(minRaise);
@@ -99,7 +98,7 @@ export function TableBottom({
           </button>
         )}
 
-        <ChatTabs tab={tab} chatTab={chatTab} onTab={setTab} onChatTab={setChatTab} />
+        <ChatTabs tab={tab} onTab={setTab} />
 
         <div className="tstrip__main">
           {showRaise && legal ? (
@@ -166,7 +165,7 @@ export function TableBottom({
       </div>
 
       <div className="tbottom__row">
-        <ChatDock table={table} currentCategory={currentCategory} tab={tab} chatTab={chatTab} />
+        <ChatDock table={table} currentCategory={currentCategory} tab={tab} />
         <div className="tbottom__side">
           <ComboCard hand={currentHand} hole={holeCards} />
           <ActionDock

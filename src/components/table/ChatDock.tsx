@@ -5,7 +5,7 @@ import { useI18n } from '../../i18n/I18nProvider';
 import type { TranslationKey } from '../../i18n/translations';
 import { formatTime } from '../../utils/format';
 import { Avatar } from '../Avatar';
-import { ChatBubbleIcon, LayersIcon, SendIcon, UsersIcon } from '../icons/Icons';
+import { ChatBubbleIcon, GlobeIcon, LayersIcon, SendIcon, UsersIcon } from '../icons/Icons';
 import { leagueOfName } from '../../utils/league';
 import { CombosPanel } from './CombosPanel';
 
@@ -13,25 +13,20 @@ export interface ChatDockProps {
   table: TableState;
   currentCategory: HandCategory | null;
   tab: MainTab;
-  chatTab: ChatTab;
 }
 
-export type MainTab = 'friends' | 'chat' | 'combos';
-export type ChatTab = 'general' | 'table';
+export type MainTab = 'friends' | 'general' | 'table' | 'combos';
 
 export interface ChatTabsProps {
   tab: MainTab;
-  chatTab: ChatTab;
   onTab: (tab: MainTab) => void;
-  onChatTab: (tab: ChatTab) => void;
 }
 
 /**
- * The three rooms of the lower panel plus the two chat channels. They live in
- * the top strip of the panel, immediately right of «Отойти», so the message
- * window keeps the whole dock height for itself.
+ * Stage 44: five equals in the top strip — «Друзья», both live channels and
+ * «Комбинации» now stand on the same level right after «Отойти».
  */
-export function ChatTabs({ tab, chatTab, onTab, onChatTab }: ChatTabsProps): JSX.Element {
+export function ChatTabs({ tab, onTab }: ChatTabsProps): JSX.Element {
   const { t } = useI18n();
   const { friends } = useGame();
 
@@ -54,12 +49,22 @@ export function ChatTabs({ tab, chatTab, onTab, onChatTab }: ChatTabsProps): JSX
         <button
           type="button"
           role="tab"
-          aria-selected={tab === 'chat'}
-          className={`chatdock__tab ${tab === 'chat' ? 'is-active' : ''}`}
-          onClick={() => onTab('chat')}
+          aria-selected={tab === 'general'}
+          className={`chatdock__tab ${tab === 'general' ? 'is-active' : ''}`}
+          onClick={() => onTab('general')}
         >
           <ChatBubbleIcon className="chatdock__tab-icon" />
-          {t('chat.title')}
+          {t('chat.general')}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'table'}
+          className={`chatdock__tab ${tab === 'table' ? 'is-active' : ''}`}
+          onClick={() => onTab('table')}
+        >
+          <GlobeIcon className="chatdock__tab-icon" />
+          {t('chat.table')}
         </button>
         <button
           type="button"
@@ -72,31 +77,6 @@ export function ChatTabs({ tab, chatTab, onTab, onChatTab }: ChatTabsProps): JSX
           {t('chat.combos')}
         </button>
       </div>
-
-      {tab === 'chat' && (
-        <div className="tstrip__subtabs" role="tablist" aria-label={t('chat.title')}>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={chatTab === 'general'}
-            className={`chat__subtab ${chatTab === 'general' ? 'is-active' : ''}`}
-            onClick={() => onChatTab('general')}
-          >
-            <ChatBubbleIcon className="chat__subtab-icon" />
-            {t('chat.general')}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={chatTab === 'table'}
-            className={`chat__subtab ${chatTab === 'table' ? 'is-active' : ''}`}
-            onClick={() => onChatTab('table')}
-          >
-            <LayersIcon className="chat__subtab-icon" />
-            {t('chat.table')}
-          </button>
-        </div>
-      )}
     </>
   );
 }
@@ -144,7 +124,7 @@ function logLine(text: string, names: readonly string[]): JSX.Element | string {
   return <>{parts}</>;
 }
 
-export function ChatDock({ table, currentCategory, tab, chatTab }: ChatDockProps): JSX.Element {
+export function ChatDock({ table, currentCategory, tab }: ChatDockProps): JSX.Element {
   const { chatGeneral, chatTable, friends, sendChat, inviteFriend, profile } = useGame();
   const { t } = useI18n();
   const [draft, setDraft] = useState('');
@@ -192,7 +172,8 @@ export function ChatDock({ table, currentCategory, tab, chatTab }: ChatDockProps
     return [...logs, ...messages].sort((a, b) => a.at - b.at);
   }, [chatTable, table.log, t]);
 
-  const activeFeed = chatTab === 'general' ? generalFeed : tableFeed;
+  const activeFeed = tab === 'general' ? generalFeed : tableFeed;
+  const isChat = tab === 'general' || tab === 'table';
   const playerNames = useMemo(
     () => table.seats.map((seat) => seat.name).filter(Boolean),
     [table.seats],
@@ -216,7 +197,7 @@ export function ChatDock({ table, currentCategory, tab, chatTab }: ChatDockProps
     pinToBottom();
     const raf = window.requestAnimationFrame(() => pinToBottom());
     return () => window.cancelAnimationFrame(raf);
-  }, [pinToBottom, tab, chatTab, lastId, activeFeed.length]);
+  }, [pinToBottom, tab, lastId, activeFeed.length]);
 
   useEffect(() => {
     const node = feedRef.current;
@@ -230,7 +211,7 @@ export function ChatDock({ table, currentCategory, tab, chatTab }: ChatDockProps
     event.preventDefault();
     const text = draft.trim();
     if (!text) return;
-    sendChat(chatTab === 'general' ? 'general' : 'table', text);
+    sendChat(tab === 'general' ? 'general' : 'table', text);
     setDraft('');
   };
 
@@ -272,7 +253,7 @@ export function ChatDock({ table, currentCategory, tab, chatTab }: ChatDockProps
           </div>
         )}
 
-        {tab === 'chat' && (
+        {isChat && (
           <div className="chat">
             <div className="chat__feed" ref={feedRef}>
               {activeFeed.length === 0 && <p className="chat__empty">{t('chat.empty')}</p>}
