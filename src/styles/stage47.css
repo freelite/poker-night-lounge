@@ -1,0 +1,88 @@
+/* ============================================================
+   STAGE 47 — FOUR SIDE FANS STEP TO THEIR RAILS, FOUR BET TOWERS
+   LEAVE THE RAIL FOR THE CLOTH
+   1. the fans of the four side seats (1 Max, 2 Igor, 3 Marina, 4 Nick)
+      move a little toward the inner edge of their own rail — never
+      touching it — so the green cloth on the centre side frees up;
+   2. their bet towers stand on the felt only, strictly on the screen
+      axis of their own fan: below both upper fans, above both lower
+      fans, with an even 8-10 px air gap to the cards;
+   3. the tower is anchored by its near edge (not by its centre), so
+      the gap does not stretch or shrink with the height of the stack;
+   4. the hero seat 0, his fan and his tower stay exactly as they are.
+   ============================================================ */
+
+/* ---------- 1. four side fans: a step toward their rail ---------- */
+html .arena .arena__inner .fcards[data-seat='1'] {
+  --fx: 29% !important;
+  --fy: 80.4% !important;
+}
+
+html .arena .arena__inner .fcards[data-seat='2'] {
+  --fx: 29% !important;
+  --fy: 23.8% !important;
+}
+
+html .arena .arena__inner .fcards[data-seat='3'] {
+  --fx: 71% !important;
+  --fy: 23.8% !important;
+}
+
+html .arena .arena__inner .fcards[data-seat='4'] {
+  --fx: 71% !important;
+  --fy: 80.4% !important;
+}
+
+/* ---------- 2. edge-anchored bet towers on the cloth ----------
+   the fan half-height is 48 px (59 x 82.6 card, 10 deg cant), the gap
+   is 18 canvas px, i.e. about 9-10 screen px; +19 px on X keeps the
+   chip stack itself centred under the fan while the amount plate
+   grows to the right of it.  Seat 0 keeps its own frozen rule. */
+html .arena .arena__inner .betspot[data-seat='1'] {
+  --bet-x: calc(29% + 19px) !important;
+  --bet-y: calc(80.4% - 66px) !important;
+  --bet-shift: -100%;
+  animation-name: betPopStage47 !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='2'] {
+  --bet-x: calc(29% + 19px) !important;
+  --bet-y: calc(23.8% + 66px) !important;
+  --bet-shift: 0%;
+  animation-name: betPopStage47 !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='3'] {
+  --bet-x: calc(71% + 19px) !important;
+  --bet-y: calc(23.8% + 66px) !important;
+  --bet-shift: 0%;
+  animation-name: betPopStage47 !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='4'] {
+  --bet-x: calc(71% + 19px) !important;
+  --bet-y: calc(80.4% - 66px) !important;
+  --bet-shift: -100%;
+  animation-name: betPopStage47 !important;
+}
+
+@keyframes betPopStage47 {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, var(--bet-shift, 0%)) scale(0.86);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, var(--bet-shift, 0%)) scale(1);
+  }
+}
+
+/* the near edge of the tower sits on the anchor line even with no
+   animation frame at all (reduced motion, a static capture) */
+html .arena .arena__inner .betspot[data-seat='1'],
+html .arena .arena__inner .betspot[data-seat='2'],
+html .arena .arena__inner .betspot[data-seat='3'],
+html .arena .arena__inner .betspot[data-seat='4'] {
+  transform: translate(-50%, var(--bet-shift, 0%));
+}

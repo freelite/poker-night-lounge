@@ -109,10 +109,10 @@ function fitScene(width: number, height: number): number {
 /** Where every player's hole cards land on the cloth (percent of the arena). */
 const CARD_SPOTS: readonly { x: number; y: number }[] = [
   { x: 50, y: 86.0 },
-  { x: 29.6, y: 79.0 },
-  { x: 29.6, y: 25.4 },
-  { x: 70.4, y: 25.4 },
-  { x: 70.4, y: 79.0 },
+  { x: 29.0, y: 80.4 },
+  { x: 29.0, y: 23.8 },
+  { x: 71.0, y: 23.8 },
+  { x: 71.0, y: 80.4 },
 ];
 
 /** Player pod anchors — used for chip payouts. */
@@ -126,15 +126,16 @@ const SEAT_POINTS: readonly { x: number; y: number }[] = [
 
 /**
  * Bet spots on the cloth, strictly on the screen axes: both upper towers stand
- * centred above their fan, both lower towers centred under their fan, and the
- * hero's tower sits on the very same horizontal line to the right of his cards.
+ * centred under their fan, both lower towers centred above their fan — always
+ * on the centre side of the table, clear of the rail — and the hero's tower
+ * sits on the very same horizontal line to the right of his cards.
  */
 const BET_SPOTS: readonly { x: number; y: number; dx: number; dy: number }[] = [
   { x: 50, y: 86.0, dx: 130, dy: 0 },
-  { x: 29.6, y: 79.0, dx: 0, dy: 92 },
-  { x: 29.6, y: 25.4, dx: 0, dy: -94 },
-  { x: 70.4, y: 25.4, dx: 0, dy: -94 },
-  { x: 70.4, y: 79.0, dx: 0, dy: 92 },
+  { x: 29.0, y: 80.4, dx: 0, dy: -80 },
+  { x: 29.0, y: 23.8, dx: 0, dy: 80 },
+  { x: 71.0, y: 23.8, dx: 0, dy: 80 },
+  { x: 71.0, y: 80.4, dx: 0, dy: -80 },
 ];
 
 const DEALER_ORIGIN = { x: 50, y: 7 };
