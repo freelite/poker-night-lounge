@@ -37,7 +37,7 @@ export interface HandResult {
   categoryRank: number;
   tiebreakers: number[];
   bestFive: Card[];
-  /** Only the cards that really build the combination: no kickers, empty for a high card. */
+  /** Only the cards that really build the combination: no kickers. */
   comboCards: Card[];
 }
 

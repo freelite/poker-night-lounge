@@ -3,7 +3,7 @@ import type { PlayerSeat, WinnerInfo } from '../../types/poker';
 import { useI18n } from '../../i18n/I18nProvider';
 import type { TranslationKey } from '../../i18n/translations';
 import { Avatar } from '../Avatar';
-import { ChipIcon, CrownIcon } from '../icons/Icons';
+import { CrownIcon, PokerChipIcon } from '../icons/Icons';
 
 export interface ArenaSeatProps {
   seat: PlayerSeat;
@@ -148,7 +148,7 @@ export function ArenaSeat({
             {seat.name}
           </span>
           <span className="aseat__stack" key={`stack-${seat.chips}`}>
-            <ChipIcon className="aseat__stack-icon" />
+            <PokerChipIcon className="aseat__stack-icon" />
             {formatNumber(seat.chips)}
           </span>
         </div>

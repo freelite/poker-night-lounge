@@ -53,6 +53,38 @@ export function ChipIcon({ className }: IconProps): JSX.Element {
   );
 }
 
+/**
+ * The solid club chip under every stack figure: a raised rim, eight milled
+ * notches, a polished inner ring and a recessed gold star in the middle.
+ */
+export function PokerChipIcon({ className }: IconProps): JSX.Element {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="10.1" fill="currentColor" opacity="0.16" />
+      <circle cx="12" cy="12" r="10.1" fill="none" stroke="currentColor" strokeWidth="1.9" />
+      <circle
+        cx="12"
+        cy="12"
+        r="8.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeDasharray="1.15 3.2"
+        strokeLinecap="butt"
+        opacity="0.95"
+      />
+      <circle cx="12" cy="12" r="6.4" fill="none" stroke="currentColor" strokeWidth="1.05" opacity="0.85" />
+      <circle cx="12" cy="12" r="4.6" fill="currentColor" opacity="0.14" />
+      <path
+        d="M12 7.3l1.32 2.94 3.18.28-2.41 2.11.71 3.12L12 14.07l-2.8 1.69.71-3.12-2.41-2.11 3.18-.28z"
+        fill="currentColor"
+      />
+      <path d="M7.4 5.6a8.9 8.9 0 0 1 3.9-1.9" fill="none" stroke="currentColor" strokeWidth="0.9" strokeLinecap="round" opacity="0.55" />
+    </svg>
+  );
+}
+
+
 export function GoldIcon({ className }: IconProps): JSX.Element {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true">

@@ -4,6 +4,7 @@ import App from './App';
 import './styles/global.css';
 import './styles/lounge.css';
 import './styles/arena-final.css';
+import './styles/stage45.css';
 
 const container = document.getElementById('root');
 if (!container) throw new Error('Root element not found');

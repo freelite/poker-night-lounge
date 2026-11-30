@@ -239,7 +239,7 @@ export function PlayingCard({
           <span className={rankClass}>{label}</span>
           <SuitIcon suit={card.suit} className="playing-card__suit" />
         </div>
-        <span className="playing-card__gloss" />
+        <span className="playing-card__frame" aria-hidden="true" />
       </div>
     </div>
   );

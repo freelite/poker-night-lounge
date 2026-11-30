@@ -1,0 +1,410 @@
+/* ============================================================
+   STAGE 45 — ONE POKER CARD, ONE RANKER, ONE CLEAN CLUB
+   1. every face card is a single component: matte coal field, one
+      closed cant inset by 4 px, identical index geometry in both
+      corners, a noticeably larger centre pip;
+   2. spades and clubs are noble gold #eab308, hearts and diamonds
+      deep ruby #be123c — indices, small suit, big pip and frame;
+   3. «Ваша комбинация» carries full PokerCard faces on the right;
+   4. the stack figures are crisp with a dark plate, the chip is a
+      detailed gold poker chip;
+   5. the felt signature is large and embossed;
+   6. the lobby wallpaper runs clean edge to edge;
+   7. the dealer's six racks sit exactly 3 px lower (see TableArena).
+   ============================================================ */
+
+/* ---------- 1. one face geometry, whatever the size ---------- */
+html .playing-card .playing-card__face,
+html .arena .playing-card .playing-card__face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden !important;
+  outline: 0 !important;
+  border: 0 !important;
+  background: #0c0e14 !important;
+  background-image: none !important;
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.72) !important;
+  isolation: isolate;
+}
+
+/* the whole card answers one ink: gold for the blacks, ruby for the reds */
+html .playing-card .playing-card__face.suit-spades,
+html .playing-card .playing-card__face.suit-clubs,
+html .arena .playing-card .playing-card__face.suit-spades,
+html .arena .playing-card .playing-card__face.suit-clubs {
+  color: #eab308 !important;
+}
+
+html .playing-card .playing-card__face.suit-hearts,
+html .playing-card .playing-card__face.suit-diamonds,
+html .arena .playing-card .playing-card__face.suit-hearts,
+html .arena .playing-card .playing-card__face.suit-diamonds {
+  color: #be123c !important;
+}
+
+/* the optional four-colour deck never breaks the two royal inks */
+html[data-four-color='on'] .playing-card .playing-card__face.suit-spades,
+html[data-four-color='on'] .playing-card .playing-card__face.suit-clubs,
+html[data-four-color='on'] .arena .playing-card .playing-card__face.suit-spades,
+html[data-four-color='on'] .arena .playing-card .playing-card__face.suit-clubs {
+  color: #eab308 !important;
+}
+
+html[data-four-color='on'] .playing-card .playing-card__face.suit-hearts,
+html[data-four-color='on'] .playing-card .playing-card__face.suit-diamonds,
+html[data-four-color='on'] .arena .playing-card .playing-card__face.suit-hearts,
+html[data-four-color='on'] .arena .playing-card .playing-card__face.suit-diamonds {
+  color: #be123c !important;
+}
+
+/* the thin closed cant on all four sides, 4 px from the edge */
+html .playing-card .playing-card__frame,
+html .arena .playing-card .playing-card__frame {
+  position: absolute;
+  inset: 4px;
+  display: block;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ---------- 2. the two corners are one geometry, rotated by 180 ---------- */
+html .playing-card .playing-card__face .playing-card__corner,
+html .arena .playing-card .playing-card__face .playing-card__corner {
+  position: absolute !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: calc(var(--card-w, 60px) * 0.035);
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1;
+  z-index: 4;
+}
+
+html .playing-card .playing-card__face .playing-card__corner--tl,
+html .arena .playing-card .playing-card__face .playing-card__corner--tl {
+  top: max(calc(var(--card-w, 60px) * 0.08), 5px) !important;
+  left: max(calc(var(--card-w, 60px) * 0.08), 5px) !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+}
+
+html .playing-card .playing-card__face .playing-card__corner--br,
+html .arena .playing-card .playing-card__face .playing-card__corner--br {
+  bottom: max(calc(var(--card-w, 60px) * 0.08), 5px) !important;
+  right: max(calc(var(--card-w, 60px) * 0.08), 5px) !important;
+  top: auto !important;
+  left: auto !important;
+  transform: rotate(180deg) !important;
+  transform-origin: 50% 50% !important;
+}
+
+/* lining figures only: 2 and 10, 3, 5 and 7 stand on one identical height */
+html .playing-card .playing-card__face .playing-card__rank,
+html .arena .playing-card .playing-card__face .playing-card__rank {
+  display: block !important;
+  height: 1em;
+  margin: 0 !important;
+  font-family: 'Times New Roman', 'Liberation Serif', Georgia, serif !important;
+  font-weight: 700 !important;
+  font-size: calc(var(--card-w, 60px) * 0.31) !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  color: inherit !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+}
+
+html .playing-card .playing-card__face .playing-card__rank--wide,
+html .arena .playing-card .playing-card__face .playing-card__rank--wide {
+  letter-spacing: -0.085em !important;
+  margin-left: -0.085em !important;
+}
+
+html .playing-card .playing-card__face .playing-card__suit,
+html .arena .playing-card .playing-card__face .playing-card__suit {
+  display: block !important;
+  width: calc(var(--card-w, 60px) * 0.155) !important;
+  height: auto !important;
+  aspect-ratio: 1;
+  margin: 0 !important;
+  color: inherit !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* one big suit in the very middle of the face */
+html .playing-card .playing-card__face .playing-card__center,
+html .arena .playing-card .playing-card__face .playing-card__center {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  display: block !important;
+  transform: translate(-50%, -50%) !important;
+  margin: 0 !important;
+  opacity: 1 !important;
+  z-index: 2;
+}
+
+html .playing-card .playing-card__face .playing-card__pip,
+html .arena .playing-card .playing-card__face .playing-card__pip {
+  display: block !important;
+  width: calc(var(--card-w, 60px) * 0.6) !important;
+  height: auto !important;
+  aspect-ratio: 1;
+  margin: 0 !important;
+  color: inherit !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+html .playing-card .playing-card__face::after,
+html .arena .playing-card .playing-card__face::after,
+html .playing-card .playing-card__face::before,
+html .arena .playing-card .playing-card__face::before,
+html .playing-card .playing-card__gloss,
+html .arena .playing-card .playing-card__gloss {
+  content: none !important;
+  display: none !important;
+  border: 0 !important;
+  background: none !important;
+}
+
+/* the gold rim of the combination, identical on the board, the pockets and the block */
+html .playing-card--win .playing-card__face,
+html .arena .playing-card--win .playing-card__face {
+  box-shadow:
+    0 0 0 2.5px #fde047,
+    0 0 0 4.5px rgba(0, 0, 0, 0.65),
+    0 6px 16px rgba(0, 0, 0, 0.5),
+    0 0 28px 5px rgba(250, 204, 21, 0.62) !important;
+  animation: stage45ComboGlow 1.9s ease-in-out infinite;
+}
+
+@keyframes stage45ComboGlow {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.14);
+  }
+}
+
+/* ---------- 3. «Ваша комбинация»: text left, full cards right ---------- */
+html .tbottom__side .combocard {
+  display: grid !important;
+  grid-template-columns: minmax(52px, 1fr) auto !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 6px 10px !important;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+html .tbottom__side .combocard__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+html .tbottom__side .combocard__label {
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  color: rgba(255, 224, 158, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html .tbottom__side .combocard__value {
+  font-size: clamp(13px, 1.05vw, 16px);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #ffe6a8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html .tbottom__side .combocard.is-live .combocard__value {
+  color: #ffd766;
+  text-shadow: 0 0 12px rgba(251, 191, 36, 0.4);
+}
+
+html .tbottom__side .combocard__cards {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  min-width: 0;
+  --card-w: clamp(24px, 2.3vw, 38px);
+}
+
+html .tbottom__side .combocard__cards .playing-card {
+  width: var(--card-w) !important;
+  flex: 0 0 auto;
+  border-radius: 5px;
+}
+
+html .tbottom__side .combocard__cards .playing-card__face {
+  border-radius: 5px;
+}
+
+html .tbottom__side .combocard__cards .playing-card__frame {
+  inset: 3px;
+  border-radius: 3px;
+}
+
+html .tbottom__side .combocard__ghost {
+  display: block;
+  width: var(--card-w);
+  aspect-ratio: 5 / 7;
+  border-radius: 5px;
+  border: 1px dashed rgba(255, 226, 161, 0.22);
+}
+
+/* ---------- 4. crisp stack figures and a noble chip ---------- */
+html .arena .aseat__stack {
+  gap: 3px;
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  color: #ffe08a;
+  background: linear-gradient(180deg, rgba(9, 12, 18, 0.88), rgba(4, 6, 10, 0.92));
+  border-radius: 6px;
+  padding: 1px 5px 1px 3px;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 1px 3px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.9) !important;
+  -webkit-text-stroke: 0 !important;
+  paint-order: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+html .arena .aseat__stack-icon {
+  width: 15px;
+  height: 15px;
+  color: #f3c96a;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.8));
+}
+
+/* ---------- 5. the felt signature: large, embossed ---------- */
+html .arena__watermark {
+  inset: 10px !important;
+  gap: 12px !important;
+  color: rgba(255, 241, 205, 0.9) !important;
+  opacity: 0.32 !important;
+}
+
+html .arena__watermark-mark {
+  width: 212px !important;
+  height: auto !important;
+  opacity: 1 !important;
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.12));
+}
+
+html .arena__watermark span {
+  font-family: 'Times New Roman', Georgia, serif !important;
+  font-size: 38px !important;
+  font-weight: 700 !important;
+  line-height: 1.1;
+  letter-spacing: 0.3em !important;
+  padding-left: 0.3em;
+  color: inherit !important;
+  text-shadow:
+    0 2px 1px rgba(0, 0, 0, 0.6),
+    0 -1px 0 rgba(255, 255, 255, 0.14),
+    0 0 26px rgba(0, 0, 0, 0.22) !important;
+}
+
+/* ---------- 6. clean wallpaper, no darkening mask, no side gradients ---------- */
+html .app-backdrop::after,
+html .app-shell[data-screen='table'] .app-backdrop::after,
+html[data-hall='night'] .app-shell[data-screen='table'] .app-backdrop::after,
+html[data-hall='vip'] .app-shell[data-screen='table'] .app-backdrop::after,
+html[data-hall='emerald'] .app-shell[data-screen='table'] .app-backdrop::after,
+html[data-hall='bordeaux'] .app-shell[data-screen='table'] .app-backdrop::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+
+html .app-backdrop__wallpaper,
+html .app-shell[data-screen='table'] .app-backdrop__wallpaper {
+  display: block !important;
+  opacity: 0.34 !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  color: #93a0ae;
+}
+
+html .app-backdrop__grid {
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  opacity: 0.4;
+}
+
+html .app-backdrop__glow {
+  opacity: 0.28;
+}
+
+/* ---------- 7. every bet sits beside its fan, clear of it and of the rail ---------- */
+html .arena .arena__inner .fcards[data-seat='0'] {
+  --fy: 84% !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='0'] {
+  --bet-x: calc(50% + 120px) !important;
+  --bet-y: 84% !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='1'] {
+  --bet-x: calc(30.8% - 104px) !important;
+  --bet-y: 77.6% !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='2'] {
+  --bet-x: calc(30.8% - 104px) !important;
+  --bet-y: 26.8% !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='3'] {
+  --bet-x: calc(69.2% + 108px) !important;
+  --bet-y: 26.8% !important;
+}
+
+html .arena .arena__inner .betspot[data-seat='4'] {
+  --bet-x: calc(69.2% + 108px) !important;
+  --bet-y: 77.6% !important;
+}
+
+/* ---------- 8. the dealer's rack block, three pixels lower ---------- */
+html .arena .dealer-chips {
+  top: calc(var(--rack-top, 100px)) !important;
+}

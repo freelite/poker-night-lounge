@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import type { Card, FeltTheme, PlayerSeat, TableState } from '../../types/poker';
-import { evaluateHand, humanSeat } from '../../engine/pokerEngine';
+import type { FeltTheme, PlayerSeat, TableState } from '../../types/poker';
+import { cardId, evaluateHand, humanSeat } from '../../engine/pokerEngine';
+import { highlightCardIds } from '../../engine/handRanker';
 import { useGame } from '../../store/gameStore';
 import { useI18n } from '../../i18n/I18nProvider';
 import type { TranslationKey } from '../../i18n/translations';
@@ -107,7 +108,7 @@ function fitScene(width: number, height: number): number {
 
 /** Where every player's hole cards land on the cloth (percent of the arena). */
 const CARD_SPOTS: readonly { x: number; y: number }[] = [
-  { x: 50, y: 85.2 },
+  { x: 50, y: 84.0 },
   { x: 30.8, y: 77.6 },
   { x: 30.8, y: 26.8 },
   { x: 69.2, y: 26.8 },
@@ -125,11 +126,11 @@ const SEAT_POINTS: readonly { x: number; y: number }[] = [
 
 /** Bet spots on the cloth — exactly beside each fan, 11 px of felt in between. */
 const BET_SPOTS: readonly { x: number; y: number; dx: number; dy: number }[] = [
-  { x: 50, y: 85.2, dx: 92, dy: 0 },
-  { x: 30.8, y: 77.6, dx: -68, dy: 0 },
-  { x: 30.8, y: 26.8, dx: -68, dy: 0 },
-  { x: 69.2, y: 26.8, dx: 68, dy: 0 },
-  { x: 69.2, y: 77.6, dx: 68, dy: 0 },
+  { x: 50, y: 84.0, dx: 120, dy: 0 },
+  { x: 30.8, y: 77.6, dx: -104, dy: 0 },
+  { x: 30.8, y: 26.8, dx: -104, dy: 0 },
+  { x: 69.2, y: 26.8, dx: 108, dy: 0 },
+  { x: 69.2, y: 77.6, dx: 108, dy: 0 },
 ];
 
 const DEALER_ORIGIN = { x: 50, y: 7 };
@@ -158,7 +159,7 @@ interface DealerStack {
  * the towers can never drift apart again, whatever the window does.
  */
 /** Stage 44: the whole rack block sits 2 px lower on the rail. */
-const DEALER_CHIPS = { width: 0, height: 0, top: 97 };
+const DEALER_CHIPS = { width: 0, height: 0, top: 100 };
 
 /**
  * Six live towers in their pre-Stage 37 order: the tall gold and the tall
@@ -182,10 +183,6 @@ interface Flight {
   dy: number;
   delay: number;
   spin: number;
-}
-
-function cardKey(card: Card): string {
-  return `${card.rank}-${card.suit}`;
 }
 
 function DealFlights({
@@ -259,7 +256,7 @@ function FeltCards({
         const open = index === 0;
         const rot = seat.isHuman ? (open ? '-8deg' : '8deg') : open ? '-10deg' : '10deg';
         const tx = seat.isHuman ? (open ? '-24px' : '24px') : open ? '-14px' : '14px';
-        const combo = faceUp && comboKeys.has(cardKey(card));
+        const combo = faceUp && comboKeys.has(cardId(card));
         return (
           <span
             key={`${seat.id}-${card.rank}-${card.suit}-${faceUp ? 'up' : 'down'}`}
@@ -529,12 +526,12 @@ export function TableArena({
     if (table.status !== 'hand-complete' || table.winners.length === 0) return set;
     for (const winner of table.winners) {
       const seat = table.seats.find((item) => item.id === winner.seatId);
-      const cards =
-        winner.hand?.comboCards ??
+      const hand =
+        winner.hand ??
         (seat && seat.holeCards.length === 2 && table.community.length >= 3
-          ? evaluateHand([...seat.holeCards, ...table.community]).comboCards
-          : []);
-      for (const card of cards) set.add(cardKey(card));
+          ? evaluateHand([...seat.holeCards, ...table.community])
+          : null);
+      for (const id of highlightCardIds(hand)) set.add(id);
     }
     return set;
   }, [table.status, table.winners, table.seats, table.community]);
@@ -543,9 +540,8 @@ export function TableArena({
   const heroComboCards = useMemo(() => {
     const set = new Set<string>();
     if (!human || human.vacant || human.folded) return set;
-    if (table.community.length < 3) return set;
-    const hand = currentHand(human.holeCards, table.community);
-    for (const card of hand?.comboCards ?? []) set.add(cardKey(card));
+    if (human.holeCards.length < 2) return set;
+    for (const id of highlightCardIds(currentHand(human.holeCards, table.community))) set.add(id);
     return set;
   }, [human, table.community]);
 
@@ -720,10 +716,10 @@ export function TableArena({
             {Array.from({ length: 5 }).map((_, index) => {
               const card = table.community[index];
               if (!card) return <span key={`slot-${index}`} className="arena__board-gap" aria-hidden="true" />;
-              const combo = boardCombo.has(cardKey(card));
+              const combo = boardCombo.has(cardId(card));
               return (
                 <span
-                  key={cardKey(card)}
+                  key={cardId(card)}
                   className={`board-card ${
                     combo ? 'board-card--win' : showdown ? 'board-card--dim' : ''
                   }`}
@@ -901,7 +897,7 @@ export function TableArena({
             {mainWinner.hand && (
               <div className="arena__result-glyphs">
                 {mainWinner.hand.bestFive.map((card) => (
-                  <CardGlyph key={`best-${cardKey(card)}`} card={card} className="arena__result-glyph" />
+                  <CardGlyph key={`best-${cardId(card)}`} card={card} className="arena__result-glyph" />
                 ))}
               </div>
             )}
